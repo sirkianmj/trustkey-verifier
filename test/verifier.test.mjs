@@ -69,3 +69,10 @@ test('WebAuthn PRF HKDF -> Ed25519 co-signing verifies receipts and rejects tamp
   assert.equal((await verifyCoSignEnvelope({ envelope: env, expectedKind: 'deal' })).reason, 'KIND_MISMATCH');
   assert.equal((await verifyCoSignEnvelope({ envelope: { ...env, payload: { ...env.payload, refId: 'forged' } } })).reason, 'SIGNATURE_INVALID');
 });
+
+test('live transparency log audit uses canonical audit genesis anchor and checks chainHeadHash', () => {
+  const scriptSrc = fs.readFileSync(new URL('../scripts/verify-demo.mjs', import.meta.url), 'utf8');
+  assert.ok(scriptSrc.includes("genesis_trust_os_audit_v1"));
+  assert.ok(scriptSrc.includes("chainHeadHash"));
+  assert.ok(!scriptSrc.includes("let prev = '0'.repeat(64);"));
+});

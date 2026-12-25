@@ -79,7 +79,8 @@ if (process.argv.includes('--live')) {
   const logData = await (await fetch(`https://trustkey.forgex4.com/log/entries.json?t=${t}`, { cache: 'no-store' })).json();
   const entries = Array.isArray(logData.entries) ? logData.entries : [];
 
-  let prev = '0'.repeat(64);
+  const GENESIS_PREV_HASH = 'genesis_trust_os_audit_v1';
+  let prev = GENESIS_PREV_HASH;
   let chainOk = Boolean(logData.chainValid);
   const leaves = [];
   for (const e of entries) {
@@ -89,6 +90,8 @@ if (process.argv.includes('--live')) {
     leaves.push(lh);
     prev = String(e.entryHash).toLowerCase();
   }
+  const headMatches = entries.length === 0 || prev === String(logData.chainHeadHash || '').toLowerCase();
+  if (!headMatches) chainOk = false;
   const root = computeCarryUpRoot(leaves);
   const rootOk = root === String(logData.merkleRoot || '').toLowerCase();
 
@@ -116,6 +119,7 @@ if (process.argv.includes('--live')) {
   console.log('Live audit:', {
     treeSize: entries.length,
     chainIntact: chainOk,
+    chainHeadMatches: headMatches,
     merkleRootMatches: rootOk,
     merkleRoot: root,
     sthKeyId: sth.keyId,
