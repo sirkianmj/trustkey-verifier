@@ -1,0 +1,17 @@
+TrustKey Verifier (Open-Source Verification Kit)
+Copyright 2026 Kian Mansouri Jamshidi / Forgex4 (https://forgex4.com)
+
+This repository contains the standalone, stateless cryptographic verification
+libraries, public trust-anchor snapshot, and signed test vectors for Trust OS.
+
+Scope & Proprietary Components:
+The hosted Trust OS platform, Telegram bot (@VerifyMeTrustOSBot), Mini App UI,
+Cloudflare Edge gateway, Stars monetization, and operational infrastructure are
+proprietary software maintained privately by Forgex4 and are NOT included in or
+licensed by this repository.
+
+Reserved Trademarks (Excluded from Apache-2.0 License Grant):
+"Trust OS", "TrustKey", "Forgex4", official domains (forgex4.com,
+trustkey.forgex4.com), geometric crest artwork, medallion designs, and bot
+branding are reserved trademarks and may not be used to endorse or brand
+derivative or competing services without prior written permission.

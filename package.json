@@ -1,0 +1,20 @@
+{
+  "name": "trustkey-verifier",
+  "version": "1.0.0",
+  "description": "Independent open-source cryptographic verifier & spec kit for Trust OS (Ed25519 + NIST FIPS 204 ML-DSA-65, OpenID4VP 1.0 DCQL, RFC 6962-style Merkle log STH, and WebAuthn PRF co-signatures).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "verify-demo": "node scripts/verify-demo.mjs",
+    "verify-live": "node scripts/verify-demo.mjs --live",
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sirkianmj/trustkey-verifier.git"
+  },
+  "homepage": "https://trustkey.forgex4.com/"
+}
